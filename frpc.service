@@ -1,0 +1,12 @@
+[Unit]
+Description=FRP Client
+After=network.target
+
+[Service]
+Type=simple
+User=user # set user and frp binary and conf location
+ExecStart=~/frp/frpc -c ~/frp/frpc.toml
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
